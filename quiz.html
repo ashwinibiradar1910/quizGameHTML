@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Game</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .box {
+            width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .option {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Java Quiz Game</h1>
+
+    <div id="quiz"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <h3 id="result"></h3>
+
+</div>
+
+<script>
+
+let questions = [
+    {
+        q: "What is JVM?",
+        options: ["Java Virtual Machine", "Java Variable Method", "Java Vendor Machine", "None"],
+        answer: 0
+    },
+    {
+        q: "Which keyword is used for inheritance?",
+        options: ["implement", "extends", "super", "final"],
+        answer: 1
+    },
+    {
+        q: "Which stores key-value pair?",
+        options: ["ArrayList", "HashMap", "LinkedList", "Stack"],
+        answer: 1
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+
+    let q = questions[current];
+
+    let html = "<h3>" + q.q + "</h3>";
+
+    for (let i = 0; i < q.options.length; i++) {
+        html += `
+            <div class="option">
+                <input type="radio" name="opt" value="${i}"> ${q.options[i]}
+            </div>
+        `;
+    }
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function nextQuestion() {
+
+    let options = document.getElementsByName("opt");
+
+    let selected = -1;
+
+    for (let i = 0; i < options.length; i++) {
+        if (options[i].checked) {
+            selected = options[i].value;
+        }
+    }
+
+    if (selected == -1) {
+        alert("Please select an answer!");
+        return;
+    }
+
+    if (selected == questions[current].answer) {
+        score++;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("result").innerHTML =
+            "Quiz Finished! Your Score: " + score + "/" + questions.length;
+    }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
